@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wingo Result Predictor</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 350px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background: #6a5cff;
+  color: #fff;
+  cursor: pointer;
+}
+.result {
+  margin-top: 15px;
+  font-size: 18px;
+}
+.small { color: blue; }
+.big { color: green; }
+.red { color: red; }
+.green { color: green; }
+.violet { color: purple; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>🎯 Wingo Result Predictor</h2>
+  <p>(Demo / Practice Only)</p>
+
+  <button onclick="predict()">Predict Result</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function predict() {
+  let number = Math.floor(Math.random() * 10);
+
+  let size = number <= 4 ? "Small" : "Big";
+  let sizeClass = number <= 4 ? "small" : "big";
+
+  let color;
+  let colorClass;
+
+  if (number == 0 || number == 5) {
+    color = "Violet";
+    colorClass = "violet";
+  } else if (number % 2 == 0) {
+    color = "Red";
+    colorClass = "red";
+  } else {
+    color = "Green";
+    colorClass = "green";
+  }
+
+  document.getElementById("result").innerHTML =
+    `Number: <b>${number}</b><br>
+     Size: <b class="${sizeClass}">${size}</b><br>
+     Colour: <b class="${colorClass}">${color}</b>`;
+}
+</script>
+
+</body>
+  </html>
